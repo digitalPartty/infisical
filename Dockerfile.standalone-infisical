@@ -229,10 +229,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     # already installs at the candidate version. Re-check each release; a stale
     # pin holds the vulnerable version, and a withdrawn one fails the build.
     && apt-get install -y --only-upgrade \
+    # 本地改动（fork）：libc6 / libc-bin / libssl3t64 去掉版本钉。
+    # 上游钉的 deb13u4 / deb13u3 已被 trixie 撤下，apt 直接 exit 100。
+    # 去掉版本后仍是 --only-upgrade 语义：升到仓库当前版本，不会再随上游安全更新失效。
     libgnutls30t64=3.8.9-3+deb13u4 \
-    libc6=2.41-12+deb13u4 \
-    libc-bin=2.41-12+deb13u4 \
-    libssl3t64=3.5.7-1~deb13u3 \
+    libc6 \
+    libc-bin \
+    libssl3t64 \
     dpkg=1.22.22 \
     apt=3.0.4 \
     libapt-pkg7.0=3.0.4 \
