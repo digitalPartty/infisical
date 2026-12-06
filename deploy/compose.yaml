@@ -1,6 +1,9 @@
 # Infisical 自托管 —— ora-vpn (138.2.90.143) · 部署名 infisical
 # 上游仓库：https://github.com/digitalPartty/infisical （Infisical/infisical 的 fork）
 # 镜像：由本仓库 .github/workflows/deploy.yaml 在 GitHub arm64 runner 上构建后推到 ghcr。
+# 部署时 CI 会把下面的 :latest 换成该次构建的 commit SHA：既方便按 SHA 回滚，
+# 也因为 compose 只在 image 字符串变化时才重建容器（app-deploy 只做 pull + up -d，
+# 光靠 latest 挪位不会重建，会一直跑旧容器）。
 services:
   infisical:
     image: ghcr.io/digitalpartty/infisical:latest

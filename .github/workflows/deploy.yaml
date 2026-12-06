@@ -59,5 +59,8 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H 138.2.90.143 >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/id_ed25519 deploy@138.2.90.143 'mkdir -p /tmp/infisical-compose'
+          # 用 commit SHA 作镜像 tag：保证 image 字符串每次都变，compose 才会重建容器
+          sed -i "s|ghcr.io/digitalpartty/infisical:latest|ghcr.io/digitalpartty/infisical:${{ github.sha }}|" deploy/compose.yaml
+          grep "image: ghcr.io" deploy/compose.yaml
           scp -i ~/.ssh/id_ed25519 deploy/compose.yaml deploy@138.2.90.143:/tmp/infisical-compose/
           ssh -i ~/.ssh/id_ed25519 deploy@138.2.90.143 'sudo -n /usr/local/bin/app-deploy infisical /tmp/infisical-compose'
